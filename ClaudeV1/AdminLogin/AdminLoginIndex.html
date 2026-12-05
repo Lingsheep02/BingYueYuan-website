@@ -10,6 +10,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="../config.js" defer></script>
+    <script src="../tournament.js" defer></script>
     <script src="AdminLoginScript.js" defer></script>
 </head>
 <body>
@@ -63,6 +64,27 @@
                 </div>
 
                 <div class="field">
+                    <label for="matchStage">阶段</label>
+                    <select id="matchStage"></select>
+                </div>
+
+                <div class="field">
+                    <label for="matchMode">模式</label>
+                    <select id="matchMode"></select>
+                    <span class="hint" id="modeHint"></span>
+                </div>
+
+                <div class="field">
+                    <label for="blueName">🔵 蓝方队名</label>
+                    <input type="text" id="blueName" required list="teamNames" placeholder="例如：A队">
+                </div>
+
+                <div class="field">
+                    <label for="redName">🔴 红方队名</label>
+                    <input type="text" id="redName" required list="teamNames" placeholder="例如：B队">
+                </div>
+
+                <div class="field">
                     <label for="blueTeam">🔵 蓝方玩家</label>
                     <textarea id="blueTeam" rows="5" required placeholder="每行一个名，或者用逗号分开"></textarea>
                 </div>
@@ -87,10 +109,11 @@
 
                 <div class="field full">
                     <label for="matchNote">备注（可以留空）</label>
-                    <input type="text" id="matchNote" placeholder="例如：3:2 翻盘">
+                    <input type="text" id="matchNote" placeholder="例如：极限翻盘">
                 </div>
             </div>
 
+            <p class="hint">💡 同一日已经打过嘅队名，打返队名就会自动填返队员。</p>
             <p class="hint">⚠️ 玩家名要每次写一样，排行榜先会计啱（大细楷都要一样）。</p>
             <button class="btn" type="submit">保存记录</button>
             <p class="message" id="matchMsg"></p>
@@ -132,7 +155,7 @@
             <div class="table-wrap">
                 <table>
                     <thead>
-                        <tr><th>日期</th><th>游戏</th><th>胜方</th><th>MVP</th><th></th></tr>
+                        <tr><th>日期</th><th>游戏</th><th>阶段</th><th>对战</th><th>胜方</th><th></th></tr>
                     </thead>
                     <tbody id="adminMatchBody"></tbody>
                 </table>
@@ -155,6 +178,7 @@
 
     <!-- MVP 输入时会建议玩家名 -->
     <datalist id="playerNames"></datalist>
+    <datalist id="teamNames"></datalist>
 
 </div>
 

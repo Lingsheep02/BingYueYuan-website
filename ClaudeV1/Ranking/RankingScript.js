@@ -32,7 +32,7 @@ function buildStats(matches) {
 
     function getPlayer(name) {
         if (!stats.has(name)) {
-            stats.set(name, { name, games: 0, wins: 0, mvp: 0 });
+            stats.set(name, { name, games: 0, wins: 0, mvp: 0, champs: 0 });
         }
         return stats.get(name);
     }
@@ -53,6 +53,15 @@ function buildStats(matches) {
         }
     }
 
+    // 决赛赢咗嘅队伍，每个队员 +1 冠军
+    for (const session of groupSessions(matches)) {
+        if (session.final && session.final.champion) {
+            for (const name of session.final.champion.players) {
+                getPlayer(name).champs++;
+            }
+        }
+    }
+
     const list = [...stats.values()];
     for (const p of list) {
         p.losses = p.games - p.wins;
@@ -64,7 +73,7 @@ function buildStats(matches) {
 // 排序：主要 → 胜场 → 胜率
 function sortPlayers(players, key) {
     return players.sort((a, b) =>
-        (b[key] - a[key]) || (b.wins - a.wins) || (b.rate - a.rate) || (b.games - a.games)
+        (b[key] - a[key]) || (b.champs - a.champs) || (b.wins - a.wins) || (b.rate - a.rate) || (b.games - a.games)
     );
 }
 
@@ -108,6 +117,7 @@ function render() {
                 </div>
             </td>
             <td>${p.mvp > 0 ? "⭐ " + p.mvp : "-"}</td>
+            <td>${p.champs > 0 ? "🏆 " + p.champs : "-"}</td>
         `;
         rankBody.appendChild(row);
     });

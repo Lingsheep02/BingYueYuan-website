@@ -14,12 +14,13 @@
     margin-bottom: 12px;
 }
 
-.match-date {
+.match-label {
     font-weight: bold;
     color: #9fd8ff;
 }
 
-.game-tag {
+.game-tag,
+.mode-tag {
     padding: 4px 12px;
     border-radius: 20px;
     font-size: .85rem;
@@ -52,7 +53,7 @@
     box-shadow: 0 0 14px rgba(255, 211, 77, .35);
 }
 
-.team h3 {
+.team h4 {
     margin: 0 0 8px;
     font-size: 1rem;
 }
@@ -103,4 +104,95 @@
     .vs {
         text-align: center;
     }
+}
+
+/* ---------- 一场内战 ---------- */
+
+.session {
+    margin-bottom: 36px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(4, 18, 43, .55);
+    border: 1px solid rgba(120, 200, 255, .2);
+}
+
+.session-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.session-header h2 {
+    margin: 0;
+    text-shadow: 0 0 10px #000;
+}
+
+.champion-tag {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #2b1d00;
+    background: linear-gradient(90deg, #ffe27a, #ffb800);
+    box-shadow: 0 0 14px rgba(255, 211, 77, .5);
+}
+
+.stage-title {
+    margin: 24px 0 12px;
+}
+
+.stage-title span {
+    margin-left: 8px;
+    font-size: .85rem;
+    font-weight: normal;
+    opacity: .75;
+}
+
+/* 模式颜色 */
+.mode-0 { background: rgba(62, 160, 255, .3); }
+.mode-1 { background: rgba(176, 92, 255, .35); }
+.mode-2 { background: rgba(255, 141, 38, .35); }
+
+/* 积分榜 */
+.standings {
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: rgba(4, 18, 43, .7);
+}
+
+.standings tr.advanced {
+    background: rgba(125, 255, 168, .08);
+}
+
+.advance-tag {
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: .8rem;
+    font-weight: bold;
+    color: #062b12;
+    background: #7dffa8;
+}
+
+/* 决赛比分 */
+.series {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: rgba(4, 18, 43, .8);
+    border: 1px solid rgba(255, 211, 77, .35);
+}
+
+.series strong {
+    font-size: 2rem;
+    color: #ffd34d;
+}
+
+.series-win::before {
+    content: "🏆 ";
 }

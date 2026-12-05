@@ -6,6 +6,7 @@ const welcomeText = document.getElementById("welcomeText");
 const battleRecordBt = document.getElementById("BattleRecordBt");
 const rankingBt = document.getElementById("RankingBt");
 const dateBt = document.getElementById("DateBt");
+const rulesBt = document.getElementById("RulesBt");
 const adminLoginBt = document.getElementById("AdminLoginBt");
 const nextEvent = document.getElementById("nextEvent");
 
@@ -23,6 +24,10 @@ rankingBt.addEventListener("click", () => {
 
 dateBt.addEventListener("click", () => {
     window.location.href = "DateFunction/DateIndex.html";
+});
+
+rulesBt.addEventListener("click", () => {
+    window.location.href = "Rules/RulesIndex.html";
 });
 
 adminLoginBt.addEventListener("click", () => {

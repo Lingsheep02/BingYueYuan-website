@@ -17,10 +17,64 @@ const eventMsg = document.getElementById("eventMsg");
 const adminMatchBody = document.getElementById("adminMatchBody");
 const adminEventBody = document.getElementById("adminEventBody");
 const playerNames = document.getElementById("playerNames");
+const teamNames = document.getElementById("teamNames");
 
-fillGameSelect(document.getElementById("matchGame"), false);
+const matchDate = document.getElementById("matchDate");
+const matchGame = document.getElementById("matchGame");
+const matchStage = document.getElementById("matchStage");
+const matchMode = document.getElementById("matchMode");
+const modeHint = document.getElementById("modeHint");
+const blueName = document.getElementById("blueName");
+const redName = document.getElementById("redName");
+const blueTeamInput = document.getElementById("blueTeam");
+const redTeamInput = document.getElementById("redTeam");
+
+let adminMatches = [];   // 最近嘅记录（用嚟自动填）
+
+fillGameSelect(matchGame, false);
 fillGameSelect(document.getElementById("eventGame"), false);
-document.getElementById("matchDate").valueAsDate = new Date();
+STAGES.forEach(stage => matchStage.add(new Option(stage, stage)));
+MODES.forEach(mode => matchMode.add(new Option(mode, mode)));
+matchDate.valueAsDate = new Date();
+
+// ---------- 赛制：自动揀模式 ----------
+// 淘汰赛 = 普通模式；决赛 第1局普通 → 第2局BP → 第3局随机英雄
+function autoMode() {
+    if (matchStage.value === "淘汰赛") {
+        matchMode.value = "普通模式";
+        modeHint.textContent = "淘汰赛用普通模式";
+        return;
+    }
+
+    const finalsSoFar = adminMatches.filter(m =>
+        m.stage === "决赛" && m.played_on === matchDate.value && m.game === matchGame.value
+    ).length;
+
+    const gameNo = finalsSoFar + 1;
+    matchMode.value = MODES[Math.min(finalsSoFar, MODES.length - 1)];
+    modeHint.textContent = gameNo <= 3 ? `决赛第 ${gameNo} 局` : "决赛已经打咗 3 局";
+}
+
+matchStage.addEventListener("change", autoMode);
+matchDate.addEventListener("change", autoMode);
+matchGame.addEventListener("change", autoMode);
+
+// ---------- 同一日打过嘅队名 → 自动填队员 ----------
+function autoFillRoster(nameInput, textarea) {
+    const name = nameInput.value.trim();
+    if (!name || textarea.value.trim() !== "") return;
+
+    const found = adminMatches.find(m =>
+        m.played_on === matchDate.value && m.game === matchGame.value &&
+        (m.blue_name === name || m.red_name === name)
+    );
+    if (!found) return;
+
+    textarea.value = (found.blue_name === name ? found.blue_team : found.red_team).join("\n");
+}
+
+blueName.addEventListener("change", () => autoFillRoster(blueName, blueTeamInput));
+redName.addEventListener("change", () => autoFillRoster(redName, redTeamInput));
 
 // ---------- 小工具 ----------
 function setMessage(el, text, isError) {
@@ -93,7 +147,8 @@ async function enterAdmin(user) {
     logoutBt.hidden = false;
     welcomeMsg.textContent = "👋 欢迎，" + user.email;
 
-    loadAdminMatches();
+    await loadAdminMatches();
+    autoMode();
     loadAdminEvents();
 }
 
@@ -101,9 +156,16 @@ async function enterAdmin(user) {
 matchForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const blueTeam = parseNames(document.getElementById("blueTeam").value);
-    const redTeam = parseNames(document.getElementById("redTeam").value);
+    const blueTeam = parseNames(blueTeamInput.value);
+    const redTeam = parseNames(redTeamInput.value);
+    const blue = blueName.value.trim();
+    const red = redName.value.trim();
     const mvp = document.getElementById("mvp").value.trim();
+
+    if (blue === red) {
+        setMessage(matchMsg, "两队唔可以同一个队名", true);
+        return;
+    }
 
     if (blueTeam.length === 0 || redTeam.length === 0) {
         setMessage(matchMsg, "两边都要有玩家", true);
@@ -122,8 +184,12 @@ matchForm.addEventListener("submit", async (e) => {
     }
 
     const { error } = await db.from("matches").insert({
-        played_on: document.getElementById("matchDate").value,
-        game: document.getElementById("matchGame").value,
+        played_on: matchDate.value,
+        game: matchGame.value,
+        stage: matchStage.value,
+        mode: matchMode.value,
+        blue_name: blue,
+        red_name: red,
         blue_team: blueTeam,
         red_team: redTeam,
         winner: document.getElementById("winner").value,
@@ -137,9 +203,14 @@ matchForm.addEventListener("submit", async (e) => {
     }
 
     setMessage(matchMsg, "✅ 已保存", false);
+    blueName.value = "";
+    redName.value = "";
+    blueTeamInput.value = "";
+    redTeamInput.value = "";
     document.getElementById("mvp").value = "";
     document.getElementById("matchNote").value = "";
-    loadAdminMatches();
+    await loadAdminMatches();
+    autoMode();
 });
 
 async function loadAdminMatches() {
@@ -148,17 +219,25 @@ async function loadAdminMatches() {
         .select("*")
         .order("played_on", { ascending: false })
         .order("id", { ascending: false })
-        .limit(30);
+        .limit(100);
 
     if (error) {
         showError(statusEl, error);
         return;
     }
 
-    // 将所有玩家名放入 MVP 建议
+    adminMatches = data;
+
+    // 将所有玩家名 / 队名放入建议
     const names = new Set();
-    data.forEach(m => [...m.blue_team, ...m.red_team].forEach(n => names.add(n)));
+    const teams = new Set();
+    data.forEach(m => {
+        [...m.blue_team, ...m.red_team].forEach(n => names.add(n));
+        if (m.blue_name) teams.add(m.blue_name);
+        if (m.red_name) teams.add(m.red_name);
+    });
     playerNames.innerHTML = [...names].map(n => `<option value="${escapeHtml(n)}">`).join("");
+    teamNames.innerHTML = [...teams].map(n => `<option value="${escapeHtml(n)}">`).join("");
 
     adminMatchBody.innerHTML = "";
     for (const m of data) {
@@ -166,8 +245,9 @@ async function loadAdminMatches() {
         row.innerHTML = `
             <td>${formatDate(m.played_on)}</td>
             <td>${escapeHtml(m.game)}</td>
-            <td class="winner-${m.winner}">${m.winner === "blue" ? "🔵 蓝方" : "🔴 红方"}</td>
-            <td>${escapeHtml(m.mvp || "-")}</td>
+            <td>${escapeHtml(m.stage || "淘汰赛")}<br><span class="hint">${escapeHtml(m.mode || "普通模式")}</span></td>
+            <td>${escapeHtml(teamName(m, "blue"))} vs ${escapeHtml(teamName(m, "red"))}</td>
+            <td class="winner-${m.winner}">${escapeHtml(teamName(m, m.winner))}</td>
             <td><button class="btn red small">删除</button></td>
         `;
         row.querySelector("button").addEventListener("click", () => deleteRow("matches", m.id, loadAdminMatches));

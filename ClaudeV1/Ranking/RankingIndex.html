@@ -10,6 +10,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="../config.js" defer></script>
+    <script src="../tournament.js" defer></script>
     <script src="RankingScript.js" defer></script>
 </head>
 <body>
@@ -27,6 +28,7 @@
 
         <label for="sortBy">排序：</label>
         <select id="sortBy">
+            <option value="champs">冠军次数</option>
             <option value="wins">胜场</option>
             <option value="rate">胜率</option>
             <option value="mvp">MVP 次数</option>
@@ -48,6 +50,7 @@
                         <th>负</th>
                         <th>胜率</th>
                         <th>MVP</th>
+                        <th>冠军</th>
                     </tr>
                 </thead>
                 <tbody id="rankBody"></tbody>

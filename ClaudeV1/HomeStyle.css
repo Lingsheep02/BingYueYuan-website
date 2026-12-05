@@ -113,6 +113,10 @@ body {
     background:linear-gradient(90deg,#ff8d26,#ff6500);
 }
 
+#RulesBt{
+    background:linear-gradient(90deg,#2ed3a0,#0fa77a);
+}
+
 #AdminLoginBt{
     background:linear-gradient(90deg,#ff5c5c,#ff1f1f);
 }
