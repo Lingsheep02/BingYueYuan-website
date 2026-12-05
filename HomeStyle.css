@@ -1,0 +1,97 @@
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-image: url("Bingyue.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.container{
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.text-box{
+    display:inline-block;
+    padding:20px 40px;
+
+    margin-bottom:50px;
+
+    font-size:3rem;      /* Was 2rem */
+    font-weight:bold;
+
+    color:white;
+
+    background:rgba(0,0,0,.25);
+
+    border-radius:15px;
+
+    text-shadow:
+    0 0 8px black;
+}
+
+.button-group{
+    display:flex;
+    flex-direction:column;
+
+    gap:15px;      /* Was 20px */
+}
+
+.menu-btn{
+
+    width:220px;      /* Was 260px */
+    height:50px;      /* Was 60px */
+
+    border:none;
+    border-radius:30px;
+
+    font-size:18px;   /* Was 22px */
+    font-weight:bold;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.menu-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.4);
+
+}
+
+.menu-btn:active{
+
+    transform:scale(.97);
+
+}
+
+#BattleRecordBt{
+    background:linear-gradient(90deg,#3ea0ff,#1d63ff);
+}
+
+#RankingBt{
+    background:linear-gradient(90deg,#b05cff,#7f39fb);
+}
+
+#DateBt{
+    background:linear-gradient(90deg,#ff8d26,#ff6500);
+}
+
+
+#AdminLoginBt{
+    background:linear-gradient(90deg,#ff5c5c,#ff1f1f);
+}
