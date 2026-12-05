@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员 - 冰月渊</title>
+
+    <link rel="stylesheet" href="../Common.css">
+    <link rel="stylesheet" href="AdminLoginStyle.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../config.js" defer></script>
+    <script src="AdminLoginScript.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="top-bar">
+        <a class="back-btn" href="../HomeIndex.html">← 返回</a>
+        <h1 class="page-title">🔐 管理员</h1>
+        <button class="btn red small logout" id="logoutBt" hidden>登出</button>
+    </div>
+
+    <p class="status panel" id="status" hidden></p>
+
+    <!-- ========== 登录 ========== -->
+    <form class="panel login-box" id="loginForm" hidden>
+        <h2>管理员登录</h2>
+
+        <div class="field">
+            <label for="email">电邮</label>
+            <input type="email" id="email" required autocomplete="username">
+        </div>
+
+        <div class="field">
+            <label for="password">密码</label>
+            <input type="password" id="password" required autocomplete="current-password">
+        </div>
+
+        <button class="btn" type="submit" id="loginBt">登录</button>
+        <p class="message" id="loginMsg"></p>
+    </form>
+
+    <!-- ========== 管理面板 ========== -->
+    <div id="adminPanel" hidden>
+
+        <p class="welcome" id="welcomeMsg"></p>
+
+        <!-- 加内战记录 -->
+        <form class="panel" id="matchForm">
+            <h2>⚔️ 新增内战记录</h2>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="matchDate">日期</label>
+                    <input type="date" id="matchDate" required>
+                </div>
+
+                <div class="field">
+                    <label for="matchGame">游戏</label>
+                    <select id="matchGame"></select>
+                </div>
+
+                <div class="field">
+                    <label for="blueTeam">🔵 蓝方玩家</label>
+                    <textarea id="blueTeam" rows="5" required placeholder="每行一个名，或者用逗号分开"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="redTeam">🔴 红方玩家</label>
+                    <textarea id="redTeam" rows="5" required placeholder="每行一个名，或者用逗号分开"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="winner">胜方</label>
+                    <select id="winner">
+                        <option value="blue">🔵 蓝方</option>
+                        <option value="red">🔴 红方</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="mvp">MVP（可以留空）</label>
+                    <input type="text" id="mvp" list="playerNames">
+                </div>
+
+                <div class="field full">
+                    <label for="matchNote">备注（可以留空）</label>
+                    <input type="text" id="matchNote" placeholder="例如：3:2 翻盘">
+                </div>
+            </div>
+
+            <p class="hint">⚠️ 玩家名要每次写一样，排行榜先会计啱（大细楷都要一样）。</p>
+            <button class="btn" type="submit">保存记录</button>
+            <p class="message" id="matchMsg"></p>
+        </form>
+
+        <!-- 加活动 -->
+        <form class="panel" id="eventForm">
+            <h2>📅 新增活动</h2>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="eventTitle">活动名称</label>
+                    <input type="text" id="eventTitle" required placeholder="例如：周末内战">
+                </div>
+
+                <div class="field">
+                    <label for="eventAt">日期时间</label>
+                    <input type="datetime-local" id="eventAt" required>
+                </div>
+
+                <div class="field">
+                    <label for="eventGame">游戏</label>
+                    <select id="eventGame"></select>
+                </div>
+
+                <div class="field full">
+                    <label for="eventDesc">内容（可以留空）</label>
+                    <textarea id="eventDesc" rows="3"></textarea>
+                </div>
+            </div>
+
+            <button class="btn" type="submit">保存活动</button>
+            <p class="message" id="eventMsg"></p>
+        </form>
+
+        <!-- 管理现有资料 -->
+        <section class="panel">
+            <h2>📋 最近内战记录</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>日期</th><th>游戏</th><th>胜方</th><th>MVP</th><th></th></tr>
+                    </thead>
+                    <tbody id="adminMatchBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>📋 所有活动</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>时间</th><th>活动</th><th>游戏</th><th></th></tr>
+                    </thead>
+                    <tbody id="adminEventBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MVP 输入时会建议玩家名 -->
+    <datalist id="playerNames"></datalist>
+
+</div>
+
+</body>
+</html>

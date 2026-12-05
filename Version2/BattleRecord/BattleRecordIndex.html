@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>内战记录 - 冰月渊</title>
+
+    <link rel="stylesheet" href="../Common.css">
+    <link rel="stylesheet" href="BattleRecordStyle.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../config.js" defer></script>
+    <script src="BattleRecordScript.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="top-bar">
+        <a class="back-btn" href="../HomeIndex.html">← 返回</a>
+        <h1 class="page-title">⚔️ 内战记录</h1>
+    </div>
+
+    <div class="filter-bar">
+        <label for="gameFilter">游戏：</label>
+        <select id="gameFilter"></select>
+    </div>
+
+    <p class="status panel" id="status">加载中…</p>
+
+    <div id="matchList"></div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活动日期 - 冰月渊</title>
+
+    <link rel="stylesheet" href="../Common.css">
+    <link rel="stylesheet" href="DateStyle.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../config.js" defer></script>
+    <script src="DateScript.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="top-bar">
+        <a class="back-btn" href="../HomeIndex.html">← 返回</a>
+        <h1 class="page-title">📅 活动日期</h1>
+    </div>
+
+    <p class="status panel" id="status">加载中…</p>
+
+    <section class="panel" id="upcomingSection" hidden>
+        <h2>即将开始</h2>
+        <div id="upcomingList"></div>
+    </section>
+
+    <section class="panel" id="pastSection" hidden>
+        <h2>已经完结</h2>
+        <div id="pastList"></div>
+    </section>
+
+</div>
+
+</body>
+</html>

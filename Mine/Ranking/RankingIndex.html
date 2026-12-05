@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>排行榜 - 冰月渊</title>
+
+    <link rel="stylesheet" href="../Common.css">
+    <link rel="stylesheet" href="RankingStyle.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../config.js" defer></script>
+    <script src="RankingScript.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="top-bar">
+        <a class="back-btn" href="../HomeIndex.html">← 返回</a>
+        <h1 class="page-title">🏆 排行榜</h1>
+    </div>
+
+    <div class="filter-bar">
+        <label for="gameFilter">游戏：</label>
+        <select id="gameFilter"></select>
+
+        <label for="sortBy">排序：</label>
+        <select id="sortBy">
+            <option value="wins">胜场</option>
+            <option value="rate">胜率</option>
+            <option value="mvp">MVP 次数</option>
+            <option value="games">出场次数</option>
+        </select>
+    </div>
+
+    <div class="panel">
+        <p class="status" id="status">加载中…</p>
+
+        <div class="table-wrap">
+            <table id="rankTable" hidden>
+                <thead>
+                    <tr>
+                        <th>排名</th>
+                        <th>玩家</th>
+                        <th>出场</th>
+                        <th>胜</th>
+                        <th>负</th>
+                        <th>胜率</th>
+                        <th>MVP</th>
+                    </tr>
+                </thead>
+                <tbody id="rankBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="hint">排行榜根据内战记录自动计算。</p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+.login-box {
+    max-width: 400px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-box h2 {
+    margin: 0;
+    text-align: center;
+}
+
+.logout {
+    margin-left: auto;
+}
+
+.welcome {
+    font-weight: bold;
+    text-shadow: 0 0 8px #000;
+}
+
+.message {
+    min-height: 1.2em;
+    margin: 10px 0 0;
+    font-weight: bold;
+}
+
+.message.ok {
+    color: #7dffa8;
+}
+
+.message.error {
+    color: #ff8a8a;
+}
+
+.winner-blue {
+    color: #6cc4ff;
+    font-weight: bold;
+}
+
+.winner-red {
+    color: #ff8a8a;
+    font-weight: bold;
+}

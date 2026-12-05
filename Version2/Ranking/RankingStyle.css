@@ -1,0 +1,45 @@
+.rank {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.player-name {
+    font-weight: bold;
+}
+
+/* 前三名 */
+tr.top1 {
+    background: rgba(255, 211, 77, .15);
+}
+
+tr.top2 {
+    background: rgba(200, 220, 255, .12);
+}
+
+tr.top3 {
+    background: rgba(205, 127, 50, .15);
+}
+
+.rate-bar {
+    position: relative;
+    min-width: 90px;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .1);
+}
+
+.rate-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3ea0ff, #b05cff);
+}
+
+.rate-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+    font-weight: bold;
+}

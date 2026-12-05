@@ -1,0 +1,223 @@
+/* =============================================
+   冰月渊 - 所有子页面共用嘅样式
+   ============================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+/* 令 hidden 一定有效 */
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    color: #eaf6ff;
+    background: #04122b url("Bingyue.png") center / cover fixed no-repeat;
+}
+
+/* ---------- 页面框架 ---------- */
+
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 2rem;
+    text-shadow: 0 0 10px #000, 0 0 20px rgba(80, 180, 255, .6);
+}
+
+.back-btn {
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
+    transition: .25s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, .25);
+}
+
+.panel {
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(4, 18, 43, .75);
+    border: 1px solid rgba(120, 200, 255, .25);
+    box-shadow: 0 0 24px rgba(60, 160, 255, .15);
+    backdrop-filter: blur(6px);
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.status {
+    padding: 20px;
+    text-align: center;
+    opacity: .85;
+}
+
+.status.error {
+    color: #ff8a8a;
+    opacity: 1;
+}
+
+/* ---------- 过滤 / 表单 ---------- */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: #eaf6ff;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(120, 200, 255, .35);
+    border-radius: 10px;
+}
+
+select option {
+    color: black;
+}
+
+.filter-bar select {
+    width: auto;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #6cc4ff;
+    box-shadow: 0 0 0 3px rgba(108, 196, 255, .25);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hint {
+    font-size: .85rem;
+    opacity: .7;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    font: inherit;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(90deg, #3ea0ff, #1d63ff);
+    transition: .25s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .4);
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn.red {
+    background: linear-gradient(90deg, #ff5c5c, #ff1f1f);
+}
+
+.btn.small {
+    padding: 6px 14px;
+    font-size: .85rem;
+}
+
+/* ---------- 表格 ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+th {
+    color: #9fd8ff;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, .05);
+}
+
+/* ---------- 手机 ---------- */
+
+@media (max-width: 600px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+}

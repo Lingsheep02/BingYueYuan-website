@@ -1,0 +1,59 @@
+.event {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.event:last-child {
+    border-bottom: none;
+}
+
+.event-date {
+    min-width: 70px;
+    padding: 8px;
+    text-align: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff8d26, #ff6500);
+}
+
+.event-date .day {
+    font-size: 1.6rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.event-date .month {
+    font-size: .8rem;
+}
+
+.past .event-date {
+    background: rgba(255, 255, 255, .15);
+}
+
+.event-info h3 {
+    margin: 0 0 4px;
+}
+
+.event-meta {
+    font-size: .9rem;
+    color: #9fd8ff;
+}
+
+.countdown {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: .8rem;
+    font-weight: bold;
+    color: #2b1d00;
+    background: #ffd34d;
+}
+
+.event-desc {
+    margin: 6px 0 0;
+    opacity: .9;
+    white-space: pre-line;
+}
