@@ -5,8 +5,8 @@
 "use strict";
 
 // 👉 去 Supabase → Project Settings → API，复制以下两样贴入嚟
-const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR-ANON-KEY";
+const SUPABASE_URL = "https://mqvgteakditxeepyqwea.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_4n0knJqj9NC8ZZA1G_yQ1Q_lUA8B0JJ";
 // ⚠️ 只可以用 anon / publishable key，千祈唔好贴 service_role key！
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
