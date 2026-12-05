@@ -1,0 +1,115 @@
+.panel p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.mode {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.mode-0 { background: rgba(62, 160, 255, .35); }
+.mode-1 { background: rgba(176, 92, 255, .4); }
+.mode-2 { background: rgba(255, 141, 38, .4); }
+
+/* 淘汰赛三场 */
+.rounds {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.round {
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(120, 200, 255, .3);
+}
+
+.round span {
+    margin: 0 8px;
+    font-size: .9rem;
+    color: #9fd8ff;
+}
+
+/* 决赛三局 */
+.games {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.game {
+    min-width: 130px;
+    padding: 16px;
+    text-align: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 211, 77, .35);
+}
+
+.game-no {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.next {
+    font-size: 1.5rem;
+    color: #9fd8ff;
+}
+
+.arrow {
+    margin-bottom: 0;
+    text-align: center;
+    font-weight: bold;
+    color: #ffd34d;
+}
+
+/* 守则 */
+.conduct {
+    text-align: center;
+}
+
+.conduct .big {
+    margin: 0 0 16px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #7dffa8;
+    text-shadow: 0 0 12px rgba(125, 255, 168, .5);
+}
+
+.banned {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.banned span {
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: rgba(255, 92, 92, .2);
+    border: 1px solid rgba(255, 92, 92, .5);
+}
+
+@media (max-width: 600px) {
+    .next {
+        transform: rotate(90deg);
+    }
+
+    .games {
+        flex-direction: column;
+    }
+}
