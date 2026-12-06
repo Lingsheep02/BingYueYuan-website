@@ -149,6 +149,38 @@
             <p class="message" id="eventMsg"></p>
         </form>
 
+        <!-- 账号设定 -->
+        <section class="panel" id="accountSection">
+            <h2>🔑 账号设定</h2>
+            <p>目前电邮：<strong id="currentEmail"></strong></p>
+
+            <div class="form-grid">
+                <form class="account-form" id="passwordForm">
+                    <h3>更改密码</h3>
+                    <div class="field">
+                        <label for="newPassword">新密码（最少 6 个字）</label>
+                        <input type="password" id="newPassword" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <div class="field">
+                        <label for="confirmPassword">再输入一次新密码</label>
+                        <input type="password" id="confirmPassword" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <button class="btn" type="submit">更改密码</button>
+                    <p class="message" id="passwordMsg"></p>
+                </form>
+
+                <form class="account-form" id="emailForm">
+                    <h3>更改电邮</h3>
+                    <div class="field">
+                        <label for="newEmail">新电邮</label>
+                        <input type="email" id="newEmail" required autocomplete="email">
+                    </div>
+                    <button class="btn" type="submit">更改电邮</button>
+                    <p class="message" id="emailMsg"></p>
+                </form>
+            </div>
+        </section>
+
         <!-- 管理现有资料 -->
         <section class="panel">
             <h2>📋 最近内战记录</h2>

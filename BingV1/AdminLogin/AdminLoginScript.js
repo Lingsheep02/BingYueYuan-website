@@ -146,6 +146,7 @@ async function enterAdmin(user) {
     adminPanel.hidden = false;
     logoutBt.hidden = false;
     welcomeMsg.textContent = "👋 欢迎，" + user.email;
+    document.getElementById("currentEmail").textContent = user.email;
 
     await loadAdminMatches();
     autoMode();
@@ -300,6 +301,60 @@ async function loadAdminEvents() {
         adminEventBody.appendChild(row);
     }
 }
+
+// ---------- 账号设定：改密码 ----------
+const passwordForm = document.getElementById("passwordForm");
+const passwordMsg = document.getElementById("passwordMsg");
+
+passwordForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (newPassword !== confirmPassword) {
+        setMessage(passwordMsg, "两次输入嘅密码唔一样", true);
+        return;
+    }
+
+    const { error } = await db.auth.updateUser({ password: newPassword });
+
+    if (error) {
+        setMessage(passwordMsg, "更改失败：" + error.message, true);
+        return;
+    }
+
+    passwordForm.reset();
+    setMessage(passwordMsg, "✅ 密码已更改，下次用新密码登录", false);
+});
+
+// ---------- 账号设定：改电邮 ----------
+const emailForm = document.getElementById("emailForm");
+const emailMsg = document.getElementById("emailMsg");
+
+emailForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const newEmail = document.getElementById("newEmail").value.trim();
+
+    const { data, error } = await db.auth.updateUser({ email: newEmail });
+
+    if (error) {
+        setMessage(emailMsg, "更改失败：" + error.message, true);
+        return;
+    }
+
+    emailForm.reset();
+
+    // 如果 Supabase 关咗电邮确认，会即刻生效；否则要撳确认电邮
+    if (data.user && data.user.email === newEmail) {
+        document.getElementById("currentEmail").textContent = newEmail;
+        welcomeMsg.textContent = "👋 欢迎，" + newEmail;
+        setMessage(emailMsg, "✅ 电邮已更改，下次用新电邮登录", false);
+    } else {
+        setMessage(emailMsg, "📧 已寄出确认电邮，撳入面条连结先会生效", false);
+    }
+});
 
 // ---------- 删除 ----------
 async function deleteRow(table, id, reload) {

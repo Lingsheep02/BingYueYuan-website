@@ -43,3 +43,21 @@
     color: #ff8a8a;
     font-weight: bold;
 }
+
+/* 账号设定 */
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .05);
+}
+
+.account-form h3 {
+    margin: 0;
+}
+
+.account-form .btn {
+    align-self: flex-start;
+}
